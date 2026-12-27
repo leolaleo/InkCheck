@@ -1,0 +1,10 @@
+# The launcher installs the CPU build of torch first on Linux and Windows.
+torch>=2.6,<3
+numpy>=1.26,<3
+Pillow>=11.3,<14
+fastapi>=0.116,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+pypdfium2>=4.30,<6
+rapidfuzz>=3.10,<5
+httpx>=0.28,<0.29

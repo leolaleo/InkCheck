@@ -1,0 +1,23 @@
+INKCHECK   /   READING ROOM
+
+1. Extract the ZIP with Extract All. Open the InkCheck folder.
+2. Double-click InkCheck.html or right-click it and choose Open with > Chrome or Edge.
+   Start_Windows.bat opens this same file. There is no separate installation.
+3. Try Open scan > samples/one-column.png > Single column > Read selection.
+   Four lines should appear. Compare the readings, edit a line and choose Export.
+
+The HTML file works on its own. It includes the trained readers and the Galveston examples.
+Use PNG, JPEG or WebP files. Crop one printed line, one field, or one column.
+Use Digits only for an isolated integer. Keep addresses with letters in Single line mode.
+Export the work before clearing browser data, moving the file or changing browsers.
+
+OPTIONAL PDF EDITION
+
+On Windows, install 64-bit Python 3.12 or 3.11 and double-click Start_PDF_Windows.bat.
+A first launch needs internet for the Python packages. Keep the terminal open.
+When it prints Open followed by a local address, paste that address in your browser
+if it did not open automatically. Ctrl+C stops the server.
+From a terminal in this folder, use python start.py (or python3 start.py on macOS/Linux).
+If it fails, check inkcheck-start.log in this folder. Review any personal paths before sharing.
+
+No Colab session, dataset download or new training is needed for either edition.

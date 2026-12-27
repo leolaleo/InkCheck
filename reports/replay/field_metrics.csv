@@ -1,0 +1,9 @@
+Field,Reader,Exact / 100,CER %
+number,Print,100,0.0
+number,Original,19,38.25
+number,Paper only,2,59.5
+number,Mixed,94,1.7500000000000002
+surname,Print,100,0.0
+surname,Original,71,6.2745098039215685
+surname,Paper only,68,6.862745098039216
+surname,Mixed,89,2.3529411764705883

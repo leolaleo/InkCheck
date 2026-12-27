@@ -1,0 +1,114 @@
+{
+  "evaluation": "newspaper test",
+  "source": "https://huggingface.co/datasets/NealCaren/newspaper-ocr-gold/resolve/9700e3156359271a63da8357603118fce842ab1b",
+  "seed": 42,
+  "torch": "2.14.1+cu130",
+  "reader": "scan",
+  "checkpoint": "scan_best.pt",
+  "review_fraction": 0.2,
+  "line_count": 1216,
+  "validation": {
+    "print": {
+      "cer": 0.736785113840367,
+      "wer": 1.2545454545454546,
+      "exact": 0.0009033423667570009,
+      "empty": 0
+    },
+    "scan": {
+      "cer": 0.022939047673325164,
+      "wer": 0.08790513833992095,
+      "exact": 0.6964769647696477,
+      "empty": 0
+    },
+    "noise": {
+      "cer": 0.023224004787279515,
+      "wer": 0.09264822134387352,
+      "exact": 0.6793134598012647,
+      "empty": 0
+    }
+  },
+  "models": {
+    "print": {
+      "epoch": 9,
+      "epochs_run": 10
+    },
+    "scan": {
+      "epoch": 12,
+      "epochs_run": 12
+    },
+    "noise": {
+      "epoch": 11,
+      "epochs_run": 12
+    }
+  },
+  "newspaper": {
+    "print": {
+      "cer": 0.7432855375209259,
+      "wer": 1.1964988465192021,
+      "exact": 0.0,
+      "empty": 11.0
+    },
+    "scan": {
+      "cer": 0.022830385520537642,
+      "wer": 0.08440765368435338,
+      "exact": 0.7228618421052632,
+      "empty": 0.0
+    },
+    "noise": {
+      "cer": 0.020962224324914475,
+      "wer": 0.07626543628714887,
+      "exact": 0.7294407894736842,
+      "empty": 0.0
+    },
+    "tesseract": {
+      "cer": 0.04604896038042555,
+      "wer": 0.15904464649206135,
+      "exact": 0.45394736842105265,
+      "empty": 2.0
+    }
+  },
+  "field_exact_generated": {
+    "house_number": {
+      "print": 1.0,
+      "scan": 0.21,
+      "noise": 0.18,
+      "tesseract": 1.0
+    },
+    "surname": {
+      "print": 1.0,
+      "scan": 0.68,
+      "noise": 0.62,
+      "tesseract": 1.0
+    }
+  },
+  "review": {
+    "random expectation": {
+      "review": 243.0,
+      "errors": 337.0,
+      "found": 67.3445723684,
+      "precision": 0.2771381579,
+      "recall": 0.1998355263,
+      "unreviewed_error_rate": 0.2771381579
+    },
+    "uncertainty": {
+      "review": 243.0,
+      "errors": 337.0,
+      "found": 195.0,
+      "precision": 0.8024691358,
+      "recall": 0.5786350148,
+      "unreviewed_error_rate": 0.1459403905
+    },
+    "disagreement": {
+      "review": 243.0,
+      "errors": 337.0,
+      "found": 150.0,
+      "precision": 0.6172839506,
+      "recall": 0.4451038576,
+      "unreviewed_error_rate": 0.1921891059
+    }
+  },
+  "houston": {
+    "status": "pending",
+    "reason": "No hand-transcribed directory pages supplied"
+  }
+}

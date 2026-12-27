@@ -1,0 +1,133 @@
+{
+  "collection": "Galveston",
+  "stages": {
+    "original": {
+      "lines": 20,
+      "exact": 10,
+      "accuracy": 0.5,
+      "edits": 15,
+      "reference_characters": 799,
+      "cer": 0.01877346683354193,
+      "differences": [
+        {
+          "line": 3,
+          "image": "galveston/131_03_line.png",
+          "transcription": "HIanson Sarah (e), r. 2123 29th.",
+          "reference": "Hanson Sarah (c), r. 2123 29th."
+        },
+        {
+          "line": 5,
+          "image": "galveston/113_05_line.png",
+          "transcription": "Franklin William (), porter James Wilson, r. same.",
+          "reference": "Franklin William (c), porter James Wilson, r. same."
+        },
+        {
+          "line": 6,
+          "image": "galveston/113_06_line.png",
+          "transcription": "Frankovich John, groceries, Leer, 1028 12th, r. same.",
+          "reference": "Frankovich John, groceries, beer, 1028 12th, r. same."
+        },
+        {
+          "line": 8,
+          "image": "galveston/148_08_line.png",
+          "transcription": "Isaacs Albert B. (e), lab Mallory whf.",
+          "reference": "Isaacs Albert B. (c), lab Mallory whf."
+        },
+        {
+          "line": 9,
+          "image": "galveston/164_09_line.png",
+          "transcription": "Kirby Julia (e), r. 280l Broadway.",
+          "reference": "Kirby Julia (c), r. 2801 Broadway."
+        },
+        {
+          "line": 14,
+          "image": "galveston/179_14_line.png",
+          "transcription": "Lott Thomas (e), lab, rms 2311 Winnie.",
+          "reference": "Lott Thomas (c), lab, rms 2311 Winnie."
+        },
+        {
+          "line": 16,
+          "image": "galveston/197_16_line.png",
+          "transcription": "Mitchell Isham (c), wks H. A. Iandes, r. same.",
+          "reference": "Mitchell Isham (c), wks H. A. Landes, r. same."
+        },
+        {
+          "line": 17,
+          "image": "galveston/197_17_line.png",
+          "transcription": "Mitchell lohn E., bkpr, r. 3215 O.",
+          "reference": "Mitchell John E., bkpr, r. 3215 O."
+        },
+        {
+          "line": 18,
+          "image": "galveston/197_18_line.png",
+          "transcription": "Mitchell Lillie (e), h. rear 3615 O.",
+          "reference": "Mitchell Lillie (c), h. rear 3615 Q."
+        },
+        {
+          "line": 20,
+          "image": "galveston/197_20_line.png",
+          "transcription": "Mitchell Louis (e), vegetal le peddler, r. 2809 R.",
+          "reference": "Mitchell Louis (c), vegetable peddler, r. 2809 R."
+        }
+      ],
+      "pending": 20
+    },
+    "first_review": {
+      "lines": 20,
+      "exact": 17,
+      "accuracy": 0.85,
+      "edits": 4,
+      "reference_characters": 799,
+      "cer": 0.0050062578222778474,
+      "differences": [
+        {
+          "line": 6,
+          "image": "galveston/113_06_line.png",
+          "transcription": "Frankovich John, groceries, Leer, 1028 12th, r. same.",
+          "reference": "Frankovich John, groceries, beer, 1028 12th, r. same."
+        },
+        {
+          "line": 9,
+          "image": "galveston/164_09_line.png",
+          "transcription": "Kirby Julia (c), r. 280l Broadway.",
+          "reference": "Kirby Julia (c), r. 2801 Broadway."
+        },
+        {
+          "line": 20,
+          "image": "galveston/197_20_line.png",
+          "transcription": "Mitchell Louis (c), vegetal le peddler, r. 2809 R.",
+          "reference": "Mitchell Louis (c), vegetable peddler, r. 2809 R."
+        }
+      ],
+      "pending": 1
+    },
+    "latest_review": {
+      "lines": 20,
+      "exact": 18,
+      "accuracy": 0.9,
+      "edits": 3,
+      "reference_characters": 799,
+      "cer": 0.0037546933667083854,
+      "differences": [
+        {
+          "line": 6,
+          "image": "galveston/113_06_line.png",
+          "transcription": "Frankovich John, groceries, Leer, 1028 12th, r. same.",
+          "reference": "Frankovich John, groceries, beer, 1028 12th, r. same."
+        },
+        {
+          "line": 20,
+          "image": "galveston/197_20_line.png",
+          "transcription": "Mitchell Louis (c), vegetal le peddler, r. 2809 R.",
+          "reference": "Mitchell Louis (c), vegetable peddler, r. 2809 R."
+        }
+      ],
+      "pending": 0
+    }
+  },
+  "final_accepted": {
+    "lines-final": 20,
+    "fields-final": 20,
+    "numbers-final": 17
+  }
+}

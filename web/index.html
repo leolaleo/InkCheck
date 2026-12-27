@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkCheck | Reading room</title>
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/mark.svg">
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/assets/mark.svg" width="35" alt="">InkCheck</div>
+  <span class="local"><i></i> Local session</span>
+  <div class="actions">
+    <button class="plain" id="about">Reader notes</button>
+    <button id="open"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Open scan</button>
+    <button class="pale" id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export</button>
+  </div>
+</header>
+<div class="shell">
+  <aside>
+    <div class="folder"><div class="tag">Collection</div>
+      <h2 id="title">Galveston</h2>
+      <div id="source">City directory &middot; 1899 to 1900</div>
+      <select id="sample" aria-label="Choose example set">
+        <option value="line">Directory lines</option>
+        <option value="number">House numbers</option>
+        <option value="field">Surnames</option>
+      </select>
+      <div id="progress"><span></span></div>
+      <div class="row"><small id="count">Preparing samples</small><small id="percent"></small></div>
+    </div>
+    <div class="row tools"><strong>Review queue</strong>
+      <select id="sort" aria-label="Sort review queue"><option value="index">Source order</option><option value="score">Weakest first</option><option value="digits">Digits first</option><option value="pending">Pending only</option></select>
+    </div>
+    <div id="list" aria-label="Review items"></div>
+  </aside>
+  <main>
+    <div id="loading" role="status">Loading the trained readers...</div>
+    <article hidden>
+      <div class="row">
+        <div class="tag"><span class="light" id="which"></span><span id="location"></span></div>
+        <div class="pair"><button class="icon" id="prev" aria-label="Previous line"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="icon" id="next" aria-label="Next line"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+      </div>
+      <section class="paper">
+        <div class="row"><div class="tag">Source crop</div>
+          <div class="pair"><button id="zoomOut" aria-label="Zoom out">−</button>
+          <button id="zoom" title="Reset zoom">100%</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+        </div>
+        <div id="glass"><img id="crop" alt="Source text to verify"></div>
+        <div class="row"><small id="size"></small><button class="link" id="contrast">Increase contrast</button></div>
+      </section>
+      <div class="row fieldhead"><label for="edit">Transcription</label><span id="flag"></span></div>
+      <textarea rows="2" id="edit" spellcheck="false" aria-label="Edit transcription"></textarea>
+      <div class="row savebar"><button id="reset" class="link">Restore reading</button>
+        <div class="pair"><small id="saved" aria-live="polite"></small><button id="accept" class="accent">Accept &amp; next</button></div></div>
+      <div class="choices"><div class="row"><h3>Compare readings</h3><small>Choose one to edit</small></div>
+      <div id="readings"></div></div>
+      <p id="caution"></p>
+    </article>
+  </main>
+</div>
+<dialog id="upload">
+  <div class="row"><h2>Open a scan</h2><button class="cross" aria-label="Close">×</button></div>
+  <p>Choose one page. Drag on the preview to frame a line, a field or a single column.</p>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+  <div class="row"><small>PNG, JPEG, WebP or PDF up to 16 MB</small>
+  <span id="pages" hidden>Page <input id="page" type="number" min="1" value="1"> <span id="total"></span></span></div>
+  <div id="preview" hidden><canvas id="canvas"></canvas></div>
+  <div class="row opts"><select id="mode" aria-label="Crop type">
+    <option value="line">Single line</option><option value="column">Single column</option>
+    <option value="number">Digits only</option><option value="field">Printed field</option></select>
+    <button class="link" id="clearBox">Use whole page</button></div>
+  <p id="hint"></p><p id="error" role="alert"></p>
+  <div class="row"><small>Processed on this computer</small><button id="run" class="accent" disabled>Read selection</button></div>
+</dialog>
+<dialog id="downloads">
+  <div class="row"><h2>Export review</h2><button class="cross" aria-label="Close">×</button></div>
+  <p id="summary"></p>
+  <button id="csv">Review log (.csv)</button><p>All rows in source order with coordinates, model outputs, edits and status. Spreadsheet formula prefixes are escaped.</p>
+  <button id="txt">Accepted text (.txt)</button><p>Accepted rows only, one per line. This preserves leading zeros.</p>
+  <button id="json">Full record (.json)</button><p>Lossless text and reader scores without image data.</p>
+  <hr><button id="forget" class="link">Clear edits for this set</button>
+</dialog>
+<dialog id="notes">
+  <div class="row"><h2>Reader notes</h2><button class="cross" aria-label="Close">×</button></div>
+  <h3>What to check</h3>
+  <p>Compare the image with each draft. Start with the house number. Even when all readers agree, a line can still be wrong.</p>
+  <p><b>Scan</b> leads on lines because it had the lowest newspaper validation error. <b>Noise</b> trained with extra image distortion and leads on fields. <b>Mixed</b> rehearsed numbers and names. Use <b>Print</b> for clean typeset crops. <b>Digits</b> can only output 0 to 9. Avoid it for addresses with letters or fractions.</p>
+  <h3>Scores and review</h3>
+  <p>The score summarizes how strongly the reader emitted its characters. A high score can hide a missing word. Compare scores within one reader. They are uncalibrated.</p>
+  <p>Ctrl or Cmd + Enter accepts an edit. Your browser saves text on this computer. To resume an upload, reopen the same file, page and crop at this address. Export before closing or changing crops.</p>
+  <h3>About the samples</h3>
+  <p>Selected entries from Morrison &amp; Fourmy's Galveston city directory, 1899 to 1900. Rosenberg Library, via UNT Libraries, The Portal to Texas History. Scan IDs refer to image order.</p>
+  <p>The 17 number crops are a small, previously inspected sample. Use them to try the controls. Accuracy on independent Houston scans is still unknown.</p>
+</dialog>
+</body>
+</html>
